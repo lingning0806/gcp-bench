@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+sealed_keys/
+raw_images_private/
+private_staging/
+dataset/v0.1/questions.all.jsonl

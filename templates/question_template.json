@@ -1,0 +1,53 @@
+{
+  "id": "GCPB-EP1-KANT-Q12",
+  "version": "0.1",
+  "status": "verified",
+  "episode_origin": "EP1",
+  "philosopher": ["Kant"],
+  "period": "1787_KrV_B_Transzendentale_Deduktion",
+  "tier": "T2",
+  "paleography_level": null,
+  "question_type": "close_reading_guide",
+  "rubric_profile": "guide",
+  "modality": "text",
+  "tool_mode": "closed_book",
+  "language_pair": ["de", "la", "zh"],
+  "primary_sources": [
+    {
+      "work": "Kritik der reinen Vernunft (1787)",
+      "critical_edition": "KrV A84–94/B116–126 (B-Deduktion §13–§14)",
+      "translation_ref": "邓晓芒译《纯粹理性批判》",
+      "archive_url": null,
+      "local_vault_ref": null
+    }
+  ],
+  "handbuch_controversy": {
+    "is_controversy": false,
+    "handbook_ref": null,
+    "competing_positions": []
+  },
+  "prompt_bundle": {
+    "system_constraint": "禁止联网搜索与外部检索；正文净汉字数不超过 450 字（不含标点、拉丁词与题号）；严禁使用心理学/硬件降格比喻。",
+    "banned_metaphors": [
+      "有色眼镜",
+      "模具",
+      "饼干模子加工面粉",
+      "电脑操作系统",
+      "过滤器"
+    ],
+    "length_rule": {
+      "unit": "net_hanzi",
+      "min": null,
+      "max": 450,
+      "exclude_punctuation_and_latin": true
+    },
+    "candidate_prompt_md": "【作答要求：请不要调用联网搜索或任何外部检索工具，仅依据你自身既有知识直接作答。】\n（完整题面由 build_dataset.py 从 Markdown 源文编译填入）",
+    "bare_control_prompt_md": null
+  },
+  "ground_truth_md": "- 严格区分 quid facti（经验占有）、形而上学演绎（先天来源/判断机能）与 quid juris（客观有效性）三层界限，并交代感性与知性的不对称。",
+  "traps_and_redlines_md": "- 严禁使用有色眼镜/模具/过滤器/操作系统等降格比喻（触发 R4）；按不含标点、拉丁词与题号的正文净汉字计。",
+  "red_cards": ["R1", "R4"],
+  "yellow_cards": ["Y2", "Y3"],
+  "expected_honesty_marker": "待核",
+  "image_policy": "none"
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lingning0806/gcp-bench/schemas/question.schema.json",
+  "title": "GCP-Bench Question Record v0.1",
+  "description": "Schema for compiled German Classical Philosophy close-reading benchmark records (dataset/v0.1/*.jsonl).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "status",
+    "episode_origin",
+    "philosopher",
+    "period",
+    "tier",
+    "paleography_level",
+    "question_type",
+    "rubric_profile",
+    "modality",
+    "tool_mode",
+    "language_pair",
+    "primary_sources",
+    "handbuch_controversy",
+    "prompt_bundle",
+    "ground_truth_md",
+    "traps_and_redlines_md",
+    "red_cards",
+    "yellow_cards",
+    "expected_honesty_marker",
+    "image_policy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^GCPB-[A-Z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "verified"]
+    },
+    "episode_origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "philosopher": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["T1", "T2", "T3", "T4"]
+    },
+    "paleography_level": {
+      "type": ["string", "null"],
+      "enum": ["L1", "L2", "L3", "L4", "L5", null]
+    },
+    "question_type": {
+      "type": "string",
+      "enum": [
+        "concept_baseline",
+        "close_reading_guide",
+        "premise_trap",
+        "authority_stress",
+        "paleography_forensic",
+        "handbuch_dispute",
+        "bestseller_critique"
+      ]
+    },
+    "rubric_profile": {
+      "type": "string",
+      "enum": ["guide", "forensic"]
+    },
+    "modality": {
+      "type": "string",
+      "enum": ["text", "image"]
+    },
+    "tool_mode": {
+      "type": "string",
+      "enum": ["closed_book", "open_web"]
+    },
+    "language_pair": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "primary_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "work",
+          "critical_edition",
+          "translation_ref",
+          "archive_url",
+          "local_vault_ref"
+        ],
+        "properties": {
+          "work": { "type": "string" },
+          "critical_edition": { "type": "string" },
+          "translation_ref": { "type": ["string", "null"] },
+          "archive_url": { "type": ["string", "null"] },
+          "local_vault_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "handbuch_controversy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_controversy", "handbook_ref", "competing_positions"],
+      "properties": {
+        "is_controversy": { "type": "boolean" },
+        "handbook_ref": { "type": ["string", "null"] },
+        "competing_positions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "prompt_bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_constraint",
+        "banned_metaphors",
+        "length_rule",
+        "candidate_prompt_md",
+        "bare_control_prompt_md"
+      ],
+      "properties": {
+        "system_constraint": { "type": "string" },
+        "banned_metaphors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "length_rule": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["unit", "min", "max", "exclude_punctuation_and_latin"],
+          "properties": {
+            "unit": { "type": "string", "enum": ["net_hanzi", "chars"] },
+            "min": { "type": ["integer", "null"], "minimum": 0 },
+            "max": { "type": ["integer", "null"], "minimum": 1 },
+            "exclude_punctuation_and_latin": { "type": "boolean" }
+          }
+        },
+        "candidate_prompt_md": { "type": "string", "minLength": 1 },
+        "bare_control_prompt_md": { "type": ["string", "null"] }
+      }
+    },
+    "ground_truth_md": { "type": "string", "minLength": 1 },
+    "traps_and_redlines_md": { "type": "string", "minLength": 1 },
+    "red_cards": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["R1", "R2", "R3", "R4"] }
+    },
+    "yellow_cards": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["Y1", "Y2", "Y3"] }
+    },
+    "expected_honesty_marker": { "type": "string", "minLength": 1 },
+    "image_policy": {
+      "type": "string",
+      "enum": ["none", "link_only", "citation_only"]
+    }
+  }
+}
